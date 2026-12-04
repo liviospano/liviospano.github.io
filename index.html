@@ -57,7 +57,7 @@
   filter:invert(1);
   opacity:0;
   margin:0;
-  animation:fadeIn 1.3s forwards, fadeOut 1.1s forwards 2.7s;
+  animation:none;
 }
 
 #signature-intro .signature-subtitle {
@@ -70,8 +70,7 @@
   font-weight:normal;
   color:rgba(255,255,255,0.78);
   opacity:0;
-  animation:subtitleFadeIn 1.3s forwards,
-             subtitleFadeOut 1.1s forwards 2.7s;
+  animation:none;
 }
 
 @keyframes subtitleFadeIn {
@@ -114,6 +113,9 @@
 .signature-intro-open{overflow:hidden}
 #dismiss-signature-intro{position:absolute;top:12px;left:12px;opacity:0;z-index:1;padding:8px 12px}
 #dismiss-signature-intro:focus-visible{opacity:1}
+#signature-intro.signature-playing .signature{animation:fadeIn .4s forwards,fadeOut .6s forwards 5.4s}
+#signature-intro.signature-playing .signature-subtitle{animation:subtitleFadeIn .4s forwards,subtitleFadeOut .6s forwards 5.4s}
+@media(prefers-reduced-motion:reduce){#signature-intro.signature-playing .signature,#signature-intro.signature-playing .signature-subtitle{animation:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#signature-intro .signature,#signature-intro .signature-subtitle{animation:none;opacity:1}}
 </style>
 </head><body>
@@ -130,9 +132,13 @@
   const root = document.documentElement;
   const intro = document.getElementById('signature-intro');
   const skip = document.getElementById('dismiss-signature-intro');
-  let timer;
+  const signature = intro.querySelector('img');
+  let timer, loadingLimit;
+  let closed = false;
   const close = (focusHome = false) => {
+    closed = true;
     clearTimeout(timer);
+    clearTimeout(loadingLimit);
     root.classList.remove('signature-intro-open');
     document.removeEventListener('keydown', onKey);
     if (focusHome) {
@@ -145,7 +151,20 @@
   root.classList.add('signature-intro-open');
   skip.addEventListener('click', () => close(true));
   document.addEventListener('keydown', onKey);
-  timer = setTimeout(close, 3800);
+  const start = () => {
+    if (closed) return;
+    clearTimeout(loadingLimit);
+    intro.classList.add('signature-playing');
+    timer = setTimeout(close, 6000);
+  };
+  if (signature.complete) {
+    if (signature.naturalWidth) start();
+    else close();
+  } else {
+    signature.addEventListener('load', start, {once: true});
+    signature.addEventListener('error', () => close(), {once: true});
+    loadingLimit = setTimeout(close, 8000);
+  }
 })();
 </script>
 <a class="skip" href="#main">Skip to content</a>
