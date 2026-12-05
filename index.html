@@ -118,6 +118,16 @@
 @media(prefers-reduced-motion:reduce){#signature-intro.signature-playing .signature,#signature-intro.signature-playing .signature-subtitle{animation:none;opacity:1}}
 @media(prefers-reduced-motion:reduce){#signature-intro .signature,#signature-intro .signature-subtitle{animation:none;opacity:1}}
 </style>
+<style>
+.site-main-mobile{display:none}
+@media(max-width:750px){
+.top nav.site-main-desktop{display:none}
+.site-main-mobile{display:block;width:100%;padding:7px 0}
+.site-main-mobile summary{cursor:pointer;font:650 14px system-ui,sans-serif;width:max-content;padding:7px 11px;border:1px solid #a7aaa3;border-radius:3px}
+.top .site-main-mobile nav{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:8px 0 0;padding:4px 12px;border:1px solid #c0c3bd;border-radius:3px}
+.top .site-main-mobile nav a{padding:8px 0}
+}
+</style>
 </head><body>
 <div id="signature-intro">
   <button id="dismiss-signature-intro" type="button">Skip introduction</button>
@@ -168,7 +178,7 @@
 })();
 </script>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top wrap"><a class="signature" href="#main">Livio Spanò</a><nav aria-label="Main"><a href="#photography">Photography</a><a href="#poetry">Poetry</a><a href="#prints">Prints</a><a href="#about">About</a></nav></header>
+<header class="top wrap"><a class="signature" href="#main">Livio Spanò</a><nav class="site-main-desktop" aria-label="Main"><a href="#photography">Photography</a><a href="#poetry">Poetry</a><a href="/from-the-books.html">From the Books</a><a href="#prints">Prints</a><a href="#about">About</a></nav><details class="site-main-mobile"><summary>Menu</summary><nav aria-label="Mobile main navigation"><a href="#photography">Photography</a><a href="#poetry">Poetry</a><a href="/from-the-books.html">From the Books</a><a href="#prints">Prints</a><a href="#about">About</a></nav></details></header>
 <main id="main">
 <section class="hero">
 <div class="wrap hero-grid">
