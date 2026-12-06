@@ -27,6 +27,7 @@
   .item { position:relative; background:#000; outline:none; }
   .item:nth-child(1) { order:2; }
   .item:nth-child(2) { order:1; }
+  .places-new-series { order:3; grid-column:1 / -1; width:100%; max-width:754px; justify-self:center; }
   .item:focus-visible { outline:1px solid #fff; outline-offset:3px; }
   .carousel-stage { position:relative; width:100%; aspect-ratio:4/3; overflow:hidden; background:#000; touch-action:pan-y; }
   .carousel-slide { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .28s ease; cursor:zoom-in; }
@@ -104,6 +105,23 @@
       </div>
       <div class="caption">#1</div>
     </div>
+    <div class="item carousel-item places-new-series" data-carousel data-index="0" data-gallery-only tabindex="0" aria-label="PLACES #3, carousel of 8 photographs">
+      <div class="carousel-stage">
+        <img class="carousel-slide is-active" src="places-03-slide-01.webp" alt="Sheep scattered across a meadow beneath a broad hillside" draggable="false" decoding="async" loading="lazy">
+        <img class="carousel-slide" src="places-03-slide-02.webp" alt="A curving farm track beside a fence, with sheep and patchwork hills in the distance" draggable="false" decoding="async" loading="lazy" aria-hidden="true">
+        <img class="carousel-slide" src="places-03-slide-03.webp" alt="Sheep and a curving farm track in a darker view of the same meadow" draggable="false" decoding="async" loading="lazy" aria-hidden="true">
+        <img class="carousel-slide" src="places-03-slide-04.webp" alt="Sheep grazing in the foreground, with trees at the foot of a hill" draggable="false" decoding="async" loading="lazy" aria-hidden="true">
+        <img class="carousel-slide" src="places-03-slide-05.webp" alt="Sheep gathered beside a wooden fence and a grassy track" draggable="false" decoding="async" loading="lazy" aria-hidden="true">
+        <img class="carousel-slide" src="places-03-slide-06.webp" alt="Sheep in a green meadow below autumn trees" draggable="false" decoding="async" loading="lazy" aria-hidden="true">
+        <img class="carousel-slide" src="places-03-slide-07.webp" alt="A flock of sheep across a sunlit meadow beneath a bare hillside" draggable="false" decoding="async" loading="lazy" aria-hidden="true">
+        <img class="carousel-slide" src="places-03-slide-08.webp" alt="A wide view of grazing sheep, a green field and a distant hillside" draggable="false" decoding="async" loading="lazy" aria-hidden="true">
+        <button class="carousel-control previous" type="button" aria-label="Previous photograph">‹</button>
+        <button class="carousel-control next" type="button" aria-label="Next photograph">›</button>
+        <div class="carousel-counter" aria-live="polite"><span class="carousel-current">1</span> / 8</div>
+        <div class="carousel-dots" role="group" aria-label="Choose a photograph"><button class="carousel-dot is-active" type="button" aria-label="Photograph 1 of 8" aria-pressed="true"></button><button class="carousel-dot" type="button" aria-label="Photograph 2 of 8" aria-pressed="false"></button><button class="carousel-dot" type="button" aria-label="Photograph 3 of 8" aria-pressed="false"></button><button class="carousel-dot" type="button" aria-label="Photograph 4 of 8" aria-pressed="false"></button><button class="carousel-dot" type="button" aria-label="Photograph 5 of 8" aria-pressed="false"></button><button class="carousel-dot" type="button" aria-label="Photograph 6 of 8" aria-pressed="false"></button><button class="carousel-dot" type="button" aria-label="Photograph 7 of 8" aria-pressed="false"></button><button class="carousel-dot" type="button" aria-label="Photograph 8 of 8" aria-pressed="false"></button></div>
+      </div>
+      <div class="caption">#3</div>
+    </div>
   </div>
 </main>
 <div id="overlay" aria-modal="true" role="dialog" aria-label="Enlarged photograph">
@@ -140,6 +158,7 @@
     const image = overlaySlides[overlayIndex];
     overlayImg.src = image.currentSrc || image.src; overlayImg.alt = image.alt;
     overlayCounter.textContent = `${overlayIndex + 1} / ${overlaySlides.length}`;
+    if (image.closest('[data-gallery-only]')) { overlayText.replaceChildren(); return; }
     overlayText.innerHTML = '<a class="overlay-print-link" href="prints.html?work=' + encodeURIComponent(image.closest('[data-carousel]').querySelector('.caption').textContent.trim().replace('#', 'PLACES #')) + '">REQUEST PRINT</a>';
   }
   document.querySelectorAll('[data-carousel]').forEach(carousel => {
